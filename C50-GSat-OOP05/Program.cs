@@ -1,8 +1,11 @@
-﻿class Program
-{
-    static void main(String[] args)
-    {
+﻿using C50_GSat_OOP02;
+using C50_GSat_OOP04;
+using C50_GSat_OOP05;
 
+class Program
+{
+    static void Main(String[] args)
+    {
         #region Part 01 — Theoretical Questions
 
         #region Object Copying
@@ -101,6 +104,144 @@
 
 
         #endregion
+        #endregion
+
+        #region Part 02 — Practical
+        
+        DeliveryUtilities.PrintSystemTitle();
+
+        Console.WriteLine("Creating Shipments...");
+
+        DeliveryAddress address = new DeliveryAddress(
+            "Cairo",
+            "Nasr City",
+            10
+        );
+
+        StandardShipment shipment1 = new StandardShipment(
+            "SH001",
+            "Laptop",
+            3,
+            50,
+            address
+        );
+
+        StandardShipment shipment2 = new StandardShipment(
+            "SH002",
+            "Mobile",
+            2,
+            40,
+            address
+        );
+
+        DeliveryUtilities.PrintSeparator();
+
+        //--------------------------------------------------------
+
+
+        Console.WriteLine("REFERENCE ASSIGNMENT");
+
+        Shipment shipment3 = shipment1;
+
+        Console.WriteLine(ReferenceEquals(shipment1, shipment3));
+
+        shipment3.Description = "Changed Laptop";
+
+        Console.WriteLine(shipment1.Description);
+
+        DeliveryUtilities.PrintSeparator();
+
+        //--------------------------------------------------------
+
+        Console.WriteLine("SHALLOW COPY");
+
+        Shipment shallowCopy = shipment1.ShallowCopy();
+
+        Console.WriteLine(ReferenceEquals(shipment1, shallowCopy));
+
+        Console.WriteLine(
+            ReferenceEquals(shipment1.Destination, shallowCopy.Destination)
+        );
+
+        shallowCopy.Destination.City = "Alexandria";
+
+        Console.WriteLine(shipment1.Destination.City);
+        
+        DeliveryUtilities.PrintSeparator();
+
+
+        //--------------------------------------------------------
+
+        Console.WriteLine("DEEP COPY");
+
+        Shipment deepCopy = shipment1.DeepCopy();
+
+        Console.WriteLine(ReferenceEquals(shipment1, deepCopy));
+
+        Console.WriteLine(
+            ReferenceEquals(shipment1.Destination, deepCopy.Destination)
+        );
+
+        deepCopy.Destination.City = "Giza";
+
+        Console.WriteLine(shipment1.Destination.City);
+
+        Console.WriteLine(deepCopy.Destination.City);
+
+        DeliveryUtilities.PrintSeparator();
+
+        //--------------------------------------------------------
+
+        Console.WriteLine("STATIC COUNTER");
+
+        Console.WriteLine(Shipment.GetTotalShipmentsCreated());
+
+        DeliveryUtilities.PrintSeparator();
+
+        //--------------------------------------------------------
+
+
+        Console.WriteLine("SHIPMENT EXTENSIONS");
+
+        Console.WriteLine(shipment1.GetSummary());
+
+        shipment1.UpdateTrackingStatus("Delivered");
+
+        Console.WriteLine(shipment1.GetSummary());
+
+        Console.WriteLine(shipment1.IsDelivered());
+
+        Console.WriteLine(shipment2.IsDelivered());
+
+        DeliveryUtilities.PrintSeparator();
+
+        //--------------------------------------------------------
+
+        Console.WriteLine("PARTIAL METHOD");
+
+        shipment2.UpdateTrackingStatus("Out for Delivery");
+
+        shipment2.UpdateTrackingStatus("Delivered");
+
+        DeliveryUtilities.PrintSeparator();
+
+        //--------------------------------------------------------
+
+
+        Console.WriteLine("OBJECT COPYING");
+
+        Shipment copiedShipment = shipment1.CopyShipment();
+
+        Console.WriteLine(ReferenceEquals(shipment1, copiedShipment));
+        
+
+        DeliveryUtilities.PrintSeparator();
+
+
+
+        Console.WriteLine($"Total Shipments: {Shipment.GetTotalShipmentsCreated()}");
+
+        DeliveryUtilities.PrintSeparator();
         #endregion
     }
 }

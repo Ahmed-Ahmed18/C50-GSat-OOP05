@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace C50_GSat_OOP05
+{
+    internal static class DeliveryUtilities
+    {
+        public static void PrintSeparator()
+        {
+            Console.WriteLine("===================================================");
+        }
+
+        public static void PrintSystemTitle()
+        {
+            Console.WriteLine("DELIVERY MANAGEMENT SYSTEM");
+            Console.WriteLine("----------------------------------------");
+        }
+    }
+}
